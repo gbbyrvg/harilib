@@ -4,7 +4,7 @@ import { score } from '../lib/store.jsx'
 
 export const Logo = ({ to = '/' }) => (
   <Link to={to} className="flex items-center gap-2 text-xl font-extrabold" aria-label="HariLib home">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2l13 7.5v15L17 32 4 24.5v-15z" fill="#2a63d6" stroke="#fff" strokeWidth="1.5" /><path d="M12 11v12M22 11v12M12 17h10" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /></svg>HariLib
+    <img src="/logo.png" alt="" className="size-9" />HariLib
   </Link>
 )
 export const Stars = ({ value, count }) => (
