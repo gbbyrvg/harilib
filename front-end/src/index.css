@@ -1,0 +1,14 @@
+@import "tailwindcss";
+:root { color-scheme: dark; padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0); }
+body { margin: 0; min-height: 100vh; color: #fff; font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  background: linear-gradient(100deg, #2f63c4 0%, #0a1a4f 40%, #02081f 62%, #6f8fd0 100%) fixed #02081f; }
+@layer components {
+.glass { @apply rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md; }
+.btn { @apply inline-flex min-h-10 items-center justify-center rounded-lg px-5 text-sm font-bold transition hover:brightness-110 disabled:opacity-50 cursor-pointer; }
+.btn-pri { @apply bg-[#0b3a99] text-white; }
+.btn-ghost { @apply border border-white/30 bg-white/10 text-white; }
+.btn-white { @apply bg-white text-[#0b2a6b]; }
+.field { @apply w-full rounded-xl border border-white/20 bg-[#0a1a4f]/70 px-4 py-3 text-white placeholder:text-white/50; }
+select.field { @apply py-2.5; }
+}
+*:focus-visible { outline: 3px solid #ffd34d; outline-offset: 2px; }
