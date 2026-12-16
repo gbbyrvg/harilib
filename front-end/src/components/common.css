@@ -1,0 +1,115 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page-title {
+  margin-bottom: 1rem;
+  font-size: 1.875rem;
+  font-weight: 800;
+}
+
+.status-msg {
+  color: #ffd34d;
+}
+
+.status-msg-spaced {
+  margin-bottom: 0.75rem;
+}
+
+.proto-note {
+  font-size: 0.75rem;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.badge-type {
+  padding-inline: 0.5rem;
+  border-radius: 9999px;
+  background: #2a63d6;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-verified {
+  padding-inline: 0.5rem;
+  border-radius: 9999px;
+  background: #047857;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.page-title {
+  margin-bottom: 1rem;
+  font-size: 1.875rem;   /* size */
+  font-weight: 800;      /* boldness */
+  color: #fff;           /* color */
+  letter-spacing: 0;     /* try 0.02em for airier text */
+}
+
+/* form helpers used by Upload and Settings */
+.form-label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* Show / hide password */
+.form-label .pw-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.form-label .pw-wrap .pw-input {
+  width: 100%;
+  padding-right: 3rem;
+}
+
+.form-label .pw-wrap .pw-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.form-label .pw-wrap .pw-toggle img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.form-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form-label:has(:required) .form-label-text::after,
+.form-label.is-required .form-label-text::after,
+.upload-drop:has(:required) .upload-drop-title::after {
+  content: ' *';
+  color: #ff8a8a;
+}

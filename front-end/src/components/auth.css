@@ -1,0 +1,120 @@
+.auth-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.auth-submit {
+  min-height: 3rem;
+  border-radius: 0.75rem;
+}
+
+.auth-link {
+  text-decoration: underline;
+}
+
+.auth-link-strong {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Forgot password: centered like Log In */
+.auth-card-forgot {
+  width: 100%;
+  margin-inline: auto;
+  margin-block: auto;
+}
+
+/* "Back to Log In" is a link, so center its text like a button */
+.auth-submit-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* ───────── Password field with show/hide icon ───────── */
+.auth-pw {
+  position: relative;
+}
+
+.auth-pw .field {
+  padding-right: 3rem; /* keeps typed text from going under the icon */
+}
+
+.auth-pw-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.auth-pw-toggle img {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.auth-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.auth-consent {
+  font-size: 0.875rem;
+}
+
+/* ───────── Verify email ───────── */
+.verify-email {
+  color: #fff;
+}
+
+.verify-note {
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.verify-resend {
+  text-align: center;
+  font-size: 0.875rem;
+  color: rgb(255 255 255 / 0.7);
+}
+
+/* ───────── ID upload box ───────── */
+.drop {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  border: 1px dashed rgba(9, 13, 36, 0.5);
+  border-radius: 0.75rem;
+  background: rgb(10 26 79 / 0.6);
+  text-align: center;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.drop-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  text-align: left;
+  font-weight: 700;
+}
+
+/* ───────── Select with custom arrow ───────── */
+.auth-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 3rem; /* keeps the text away from the arrow */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.25rem center; /* move the arrow here */
+  background-size: 0.75rem;
+}

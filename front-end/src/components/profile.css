@@ -1,0 +1,168 @@
+/* ───────── Profile ───────── */
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #fff;
+}
+
+/* glass avatar, keeps the first letter */
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 5rem;
+  height: 5rem;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 50%;
+  background-color: rgb(30 30 30 / 0.3);
+  backdrop-filter: blur(4px) saturate(1.5) brightness(1.05);
+  -webkit-backdrop-filter: blur(4px) saturate(1.5) brightness(1.05);
+  box-shadow:
+    inset 1.5px 1.5px 1px rgb(255 255 255 / 0.5),
+    inset -1px -1px 1px rgb(255 255 255 / 0.2),
+    inset 0 0 12px rgb(255 255 255 / 0.06),
+    0 8px 20px rgb(0 0 0 / 0.25);
+  color: #fff;
+  font-size: 1.875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.profile-info {
+  margin-right: auto;
+}
+
+.profile-greeting {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.profile-name {
+  font-size: 2.25rem;
+  font-weight: 800;
+}
+
+/* Edit Profile: bigger shiny glass pill */
+.btn.profile-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 2rem;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(6px) saturate(1.1);
+  -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  box-shadow:
+    inset 1.5px 1.5px 1px rgb(255 255 255 / 0.5),
+    inset -1px -1px 1px rgb(255 255 255 / 0.2),
+    inset 0 0 12px rgb(255 255 255 / 0.06),
+    0 8px 20px rgb(0 0 0 / 0.25);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn.profile-edit:hover {
+  background: rgb(255 255 255 / 0.22);
+}
+
+.profile-uploads-title {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* ───────── Settings ───────── */
+.settings {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.settings-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  border-radius: 1.5rem;
+}
+
+.settings-card-spaced {
+  margin-bottom: 1.5rem;
+}
+
+.settings-card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.settings-field {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 1rem;
+  font-size: 0.95rem;
+}
+
+.settings-file {
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+}
+
+.settings-btn {
+  width: fit-content;
+  min-height: 2.75rem;
+  padding-inline: 2rem;
+  border-radius: 0.75rem;
+}
+
+/* Profile picture: same look as the Upload drop zone */
+.pic-drop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1rem;
+  border: 1.5px dashed rgb(255 255 255 / 0.6);
+  border-radius: 1.75rem;
+  background: rgb(6 26 85 / 0.5);
+  text-align: center;
+  cursor: pointer;
+}
+
+.pic-drop:focus-within {
+  border-color: rgb(160 200 255 / 0.9);
+  box-shadow: 0 0 0 3px rgb(120 170 255 / 0.25);
+}
+
+.pic-drop-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.pic-drop-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pic-drop-btn {
+  padding: 0.35rem 1rem;
+  border-radius: 9999px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.pic-drop-sub {
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.7);
+}

@@ -1,0 +1,668 @@
+/* ───────── Shared glass pieces ───────── */
+.glass-effect.doc-panel {
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 1.5rem;
+  background-color: rgb(255 255 255 / 0.06);      /* very low = more see-through */
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow:
+    inset 1.5px 1.5px 1px rgb(255 255 255 / 0.45),
+    inset -1px -1px 1px rgb(255 255 255 / 0.15),
+    0 12px 28px rgb(0 0 0 / 0.25);
+}
+
+/* shiny glass button */
+.btn.doc-shine {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  background: rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(6px) saturate(1.1);
+  -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  box-shadow:
+    inset 1.5px 1.5px 1px rgb(255 255 255 / 0.5),
+    inset -1px -1px 1px rgb(255 255 255 / 0.2),
+    0 6px 16px rgb(0 0 0 / 0.25);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn.doc-shine:hover {
+  background: rgb(255 255 255 / 0.22);
+}
+
+.btn.doc-back {
+  min-height: 2.5rem;
+  margin-bottom: 1rem;
+  padding: 0 1.5rem;
+  border-radius: 9999px;
+  line-height: 1;
+}
+
+/* ───────── Header ───────── */
+.viewer-header {
+  position: relative;
+  z-index: 20;               /* above the panels below, so the report menu isn't covered */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.viewer-heading {
+  margin-right: auto;
+}
+
+.viewer-verified {
+  margin-left: 0.5rem;
+}
+
+.viewer-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.viewer-meta {
+  color: rgb(255 255 255 / 0.8);
+}
+
+.btn.viewer-download {
+  min-height: 2.5rem;
+  padding-inline: 1.5rem;
+  border-radius: 0.5rem;
+  background: #2a63d6;
+  box-shadow: inset 1px 1px 1px rgb(255 255 255 / 0.35), 0 6px 16px rgb(0 0 0 / 0.25);
+}
+
+.btn.viewer-buddy {
+  min-height: 2.5rem;
+  border-radius: 0.5rem;
+}
+
+.viewer-report {
+  position: relative;
+}
+
+.btn.viewer-report-btn {
+  width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  border-radius: 0.5rem;
+  list-style: none;
+}
+
+.viewer-report-btn::-webkit-details-marker {
+  display: none;
+}
+
+/* report menu: plain solid, no glass */
+.viewer-report-menu {
+  position: absolute;
+  right: 0;
+  z-index: 30;
+  display: grid;
+  gap: 0.35rem;
+  width: min(15rem, calc(100vw - 2rem));   /* never wider than the screen */
+  margin-top: 0.75rem;
+  padding: 0.6rem;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 1rem;
+  background: #1a3680;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.35);
+}
+
+/* used when the button is near the left edge: open toward the right instead */
+.viewer-report-menu.is-flip {
+  right: auto;
+  left: 0;
+}
+
+/* little arrow pointing at the flag button */
+.viewer-report-menu::before {
+  content: '';
+  position: absolute;
+  top: -0.4rem;
+  right: 0.85rem;             /* centers it under the 2.5rem button */
+  width: 0.8rem;
+  height: 0.8rem;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  border-left: 1px solid rgb(255 255 255 / 0.2);
+  background: #1a3680;
+  transform: rotate(45deg);
+}
+
+.viewer-report-menu.is-flip::before {
+  right: auto;
+  left: 0.85rem;
+}
+
+.btn.viewer-report-item {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+
+.btn.viewer-report-item:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+
+/* ───────── Viewer ───────── */
+.viewer-layout {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .viewer-layout {
+    grid-template-columns: 76px minmax(0, 1fr) 240px;
+    align-items: start;
+  }
+}
+
+.glass-effect.viewer-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border-radius: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .glass-effect.viewer-controls {
+    flex-direction: column;
+    position: sticky;
+    top: 5rem;
+  }
+}
+
+.btn.viewer-ctrl-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.viewer-count {
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* bigger preview */
+.glass-effect.viewer-stage {
+  display: grid;
+  place-items: start;
+  justify-content: center;
+  min-height: 46rem;
+  padding: 2rem;
+  overflow: auto;
+}
+
+.viewer-page {
+  width: min(100%, 44rem);
+  min-height: 40rem;
+  padding: 2.5rem;
+  background: #fff;
+  transform-origin: top center;   /* grows from the top middle */
+  margin-bottom: 20rem;           /* extra room so the zoomed bottom can scroll into view */
+}
+
+.viewer-page-title {
+  width: 66.667%;
+  height: 1.5rem;
+  margin-bottom: 1.5rem;
+  background: #94a3b8;
+}
+
+.viewer-page-caption {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* fake paper lines, shared by the viewer and Study Buddy */
+.paper-line {
+  height: 0.5rem;
+  margin-bottom: 0.75rem;
+  border-radius: 0.25rem;
+  background: #cbd5e1;
+}
+
+/* ───────── More like this ───────── */
+.glass-effect.viewer-related {
+  padding: 1rem;
+}
+
+.viewer-related-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.viewer-related-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  padding: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.1);
+  font-size: 0.8rem;
+}
+
+.viewer-related-thumb {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 3rem;
+  border-radius: 0.25rem;
+  background: #fff;
+}
+
+.viewer-related-text {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.viewer-related-text small {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.viewer-empty {
+  font-size: 0.875rem;
+  color: rgb(255 255 255 / 0.7);
+}
+
+/* ───────── Description ───────── */
+.glass-effect.viewer-desc {
+  margin-top: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.viewer-desc-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.viewer-desc-cat {
+  padding: 0.1rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.12);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.viewer-desc-text {
+  max-width: 60rem;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.85);
+}
+
+/* ───────── Rate (left) and reviews (right) ───────── */
+.viewer-bottom {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .viewer-bottom {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.glass-effect.rate-form {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.5rem;
+}
+
+.rate-title,
+.reviews-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.rate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rate-stars {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* glass star squares */
+.rate-star {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 0.6rem;
+  background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 1px 1px 1px rgb(255 255 255 / 0.35);
+  font-size: 1.2rem;
+  color: rgb(255 255 255 / 0.4);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.rate-star:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+
+.rate-star.is-on {
+  color: #ffd34d;
+}
+
+.rate-text {
+  min-height: 6rem;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  resize: vertical;
+}
+
+.btn.rate-submit {
+  width: fit-content;
+  min-height: 2.5rem;
+  padding-inline: 1.75rem;
+  border-radius: 0.75rem;
+}
+
+.reviews {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.glass-effect.review {
+  padding: 1rem 1.25rem;
+}
+
+.review-score {
+  color: #ffd34d;
+}
+
+.review-detail {
+  display: block;
+  color: rgb(255 255 255 / 0.7);
+}
+
+/* reviews: Previous / Next at the bottom */
+.reviews-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.btn.pager-btn {
+  min-height: 2.5rem;
+  padding: 0 1.25rem;
+  border-radius: 9999px;
+}
+
+.btn.pager-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pager-info {
+  font-size: 0.9rem;
+  color: rgb(255 255 255 / 0.8);
+}
+
+/* keeps room for 3 reviews, so Previous / Next never move */
+.reviews-list {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  min-height: 21rem;     /* about 3 review cards; raise it if your cards are taller */
+}
+
+/* ───────── Study Buddy (fills the whole screen) ───────── */
+.buddy-layout {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .buddy-layout {
+    grid-template-columns: 1.35fr 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    height: calc(100vh - 10rem);
+    min-height: 32rem;
+  }
+}
+
+/* left: document */
+.glass-effect.buddy-doc {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 1.25rem;
+}
+
+.buddy-doc-head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.buddy-doc-head .btn.doc-back {
+  margin-bottom: 0;
+}
+
+.buddy-doc-title {
+  margin-right: auto;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+/* "Page 1 of 12" pill */
+.buddy-page-label {
+  flex-shrink: 0;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: inset 1px 1px 1px rgb(255 255 255 / 0.35);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ───────── Paged preview (stacked sheets) ───────── */
+.buddy-paper {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+  padding: 1rem;
+  overflow-y: auto;            /* only the preview scrolls */
+  border-radius: 0.75rem;
+  background: rgb(0 0 0 / 0.25);
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 transparent;
+}
+
+.buddy-sheet {
+  position: relative;
+  flex-shrink: 0;
+  width: min(100%, 34rem);
+  margin-inline: auto;
+  padding: 8% 9%;
+  aspect-ratio: 8.5 / 11;      /* letter-size proportions */
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+}
+
+.sheet-title {
+  height: 0.9rem;
+  margin-bottom: 1.5rem;
+  border-radius: 0.2rem;
+  background: #334155;
+}
+
+.sheet-group {
+  margin-bottom: 1.5rem;
+}
+
+.sheet-sub {
+  height: 0.6rem;
+  margin-bottom: 0.6rem;
+  border-radius: 0.2rem;
+  background: #64748b;
+}
+
+.sheet-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.sheet-dot {
+  flex-shrink: 0;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 9999px;
+  background: #94a3b8;
+}
+
+.sheet-line {
+  height: 0.4rem;
+  border-radius: 0.2rem;
+  background: #cbd5e1;
+}
+
+.sheet-num {
+  position: absolute;
+  right: 0;
+  bottom: 4%;
+  left: 0;
+  text-align: center;
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+@media (max-width: 1023px) {
+  .buddy-paper {
+    max-height: 32rem;
+  }
+}
+
+/* right: chat */
+.glass-effect.buddy-chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 24rem;
+  padding: 1.25rem 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .glass-effect.buddy-chat {
+    min-height: 0;
+  }
+}
+
+.buddy-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.buddy-sub {
+  color: rgb(255 255 255 / 0.7);
+}
+
+.buddy-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 0;
+  margin-block: 0.75rem;
+  overflow-y: auto;
+}
+
+.buddy-hint {
+  font-size: 0.875rem;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.buddy-msg-me {
+  align-self: flex-end;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  background: #2a63d6;
+}
+
+.buddy-msg-bot {
+  max-width: 90%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.15);
+  font-size: 0.875rem;
+}
+
+.buddy-source {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding-inline: 0.5rem;
+  border-radius: 9999px;
+  background: #047857;
+  font-size: 0.75rem;
+}
+
+.buddy-form {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.5rem;
+}
+
+.buddy-input {
+  flex: 1;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 9999px;
+}
+
+.buddy-note {
+  flex-shrink: 0;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: rgb(255 255 255 / 0.5);
+}

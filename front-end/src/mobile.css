@@ -1,0 +1,320 @@
+/* ───────── Responsive fixes. Import this LAST (see step 2). ───────── */
+
+/* nothing may push the page sideways */
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* grid children may shrink below their content width (this stops the card overflow) */
+.auth-body,
+.auth-form {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.auth-page {
+  min-height: 100dvh;       /* dvh = the visible height on phones, so the browser bar doesn't cut it off */
+}
+
+/* ───────── Tablet and phone header (up to 700px) ───────── */
+@media (max-width: 700px) {
+  .app-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .main-nav {
+    order: 3;                       /* nav sits on its own row */
+    width: 100%;
+    overflow-x: auto;               /* swipe sideways if the pills don't fit */
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-pill {
+    flex-shrink: 0;
+    padding: 0.45rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* ───────── Phone (up to 640px) ───────── */
+@media (max-width: 640px) {
+
+  /* iOS zooms into any input under 16px, so keep inputs at 16px */
+  :is(input, select, textarea):is(.field, .glass-input, .glass-select, .select-filter),
+  .auth-card .field,
+  .auth-card .glass-input {
+    font-size: 16px !important;
+  }
+
+  .app-main {
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+  }
+
+  /* ----- Login, Sign Up, Verify, Forgot ----- */
+  .auth-page {
+    padding: 1rem;
+  }
+
+  .auth-card,
+  .auth-card-login,
+  .auth-card-signup,
+  .auth-card-verify,
+  .auth-card-verify-id,
+  .auth-card-forgot {
+    margin-top: 1.5rem;
+  }
+
+  .auth-card {
+    padding: 1.75rem 1.25rem 2rem;
+    border-radius: 1.5rem;
+  }
+
+  .auth-title {
+    font-size: 1.75rem;
+  }
+
+  .auth-subtitle {
+    font-size: 0.9rem;
+  }
+
+  /* six boxes always fit the card width */
+  .auth-card .verify-code {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .auth-card .verify-digit {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  /* ----- Home ----- */
+  .filters {
+    gap: 0.5rem;
+  }
+
+  .filters > * {
+    flex: 1 1 calc(50% - 0.5rem);   /* two dropdowns per row */
+    min-width: 0;
+  }
+
+  .filters > .filters-clear {
+    flex-basis: 100%;
+  }
+
+  /* cards: a bit narrower than the screen so the next one peeks in */
+  .doc-track > .doc-card {
+    flex: 0 0 min(72%, 230px);
+  }
+
+  /* ----- Profile ----- */
+  .profile-head {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .profile-avatar {
+    width: 4rem;
+    height: 4rem;
+    font-size: 1.5rem;
+  }
+
+  .profile-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .profile-greeting {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .profile-name {
+    overflow: hidden;
+    font-size: 1.75rem;
+    text-overflow: ellipsis;
+  }
+
+  .profile-edit {
+    width: 100%;                   /* full-width button under the name */
+    white-space: nowrap;
+  }
+
+  /* ----- Settings ----- */
+  .settings-card {
+    padding: 1.25rem 1rem;
+  }
+
+  .settings-btn {
+    width: 100%;
+  }
+
+  /* ----- Upload ----- */
+  .upload-tools {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  .upload-form {
+    padding: 1.25rem 1rem;
+  }
+
+  .upload-drop-row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .upload-actions {
+    flex-direction: column-reverse;
+  }
+
+  .upload-actions .btn {
+    width: 100%;
+  }
+
+  /* ----- Search ----- */
+  .search-bar-input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search-submit {
+    padding-inline: 1.25rem;
+  }
+
+  .search-filters > * {
+    flex: 1 1 40%;
+    min-width: 0;
+  }
+
+  .result-head {
+    flex-wrap: wrap;
+  }
+
+  .result-title {
+    flex: 1 1 100%;
+  }
+
+  /* ----- Flashcards ----- */
+  .fc-upload {
+    padding: 1.5rem 1rem;
+  }
+
+  .fc-upload-title {
+    font-size: 1.4rem;
+  }
+
+  .fc-deck,
+  .fc-item {
+    flex-wrap: wrap;
+  }
+
+  .fc-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .fc-question {
+    font-size: 1.4rem;
+  }
+
+  .fc-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* ----- Document page ----- */
+  .viewer-header {
+    padding: 1rem;
+  }
+
+  .viewer-heading {
+    flex: 1 1 100%;                /* title gets its own full-width row */
+  }
+
+  .viewer-title {
+    font-size: 1.35rem;
+  }
+
+  .btn.viewer-download,
+  .btn.viewer-buddy {
+    flex: 1 1 auto;
+  }
+
+  .glass-effect.viewer-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .glass-effect.viewer-stage {
+    min-height: 28rem;
+    padding: 1rem;
+  }
+
+  .viewer-page {
+    min-height: 24rem;
+    padding: 1.25rem;
+    margin-bottom: 8rem;
+  }
+
+  .rate-row {
+    flex-wrap: wrap;
+  }
+
+  .reviews-pager {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* ----- Study Buddy ----- */
+  .buddy-doc-head {
+    flex-wrap: wrap;
+  }
+
+  .buddy-doc-head .badge-type {
+    order: 1;
+  }
+
+  .buddy-page-label {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .buddy-doc-head .btn.doc-back {
+    order: 2;
+  }
+
+  .buddy-doc-title {
+    order: 3;                      /* title drops to its own row */
+    flex: 1 1 100%;
+    margin-right: 0;
+  }
+
+  .buddy-paper {
+    max-height: 60dvh;
+    padding: 0.5rem;
+  }
+}
+
+/* touch screens swipe, so the arrows on the card rows aren't needed */
+@media (hover: none) {
+  .row-arrow {
+    display: none;
+  }
+}
