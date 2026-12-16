@@ -38,7 +38,7 @@ export const DocGrid = ({ docs }) => docs.length
   : <p className="glass-effect empty-state">Nothing here yet. Try another filter, or <Link className="empty-link" to="/upload">upload the first file</Link>.</p>
 export const Select = ({ label, value, onChange, options, className = '' }) => (
   <select aria-label={label} className={`field glass-select select-filter ${className}`} value={value} onChange={(e) => onChange(e.target.value)}>
-    <option value="">{label}: all</option>{options.map((o) => <option key={o.value ?? o} value={o.value ?? o}>{o.label ?? o}</option>)}
+    <option value="">{label}: ALL</option>{options.map((o) => <option key={o.value ?? o} value={o.value ?? o}>{o.label ?? o}</option>)}
   </select>
 )
 

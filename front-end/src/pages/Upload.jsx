@@ -54,7 +54,7 @@ export default function Upload() {
           <L t="Year level"><select name="year" required className="glass-select upload-field" defaultValue=""><option value="" disabled>Select</option>{years.map((y) => <option key={y}>{y}</option>)}</select></L>
           <L t="Academic year"><select name="ay" required className="glass-select upload-field" defaultValue=""><option value="" disabled>Select</option>{academicYears.map((y) => <option key={y}>{y}</option>)}</select></L>
         </div>
-        <L t="Description"><textarea name="desc" rows="4" required className="glass-input upload-field upload-textarea" /></L>
+        <L t="Description"><textarea name="desc" rows="4" className="glass-input upload-field upload-textarea" /></L>
 
         <label className="upload-consent"><input type="checkbox" required /> I confirm this is a student-made reviewer or consented study guide (no leaked exams or unauthorized files).</label>
 

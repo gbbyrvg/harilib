@@ -21,9 +21,41 @@ export function Login() {
         {err && <p role="alert" className="status-msg">{err}</p>}
         <Field name="email" type="email" placeholder="PLM Email" />
         <PasswordField name="password" placeholder="Password" />
-        <div className="auth-row"><label><input type="checkbox" /> Remember Me</label><a href="#forgot" className="auth-link">Forget Password?</a></div>
+        <div className="auth-row"><label><input type="checkbox" /> Remember Me</label><Link to="/forgot-password" className="auth-link">Forget Password?</Link></div>
         <button className="btn btn-pri auth-submit">Log In</button>
       </form>
+    </AuthLayout>
+  )
+}
+
+export function ForgotPassword() {
+  const [err, setErr] = useState(''); const [sent, setSent] = useState('')
+  const submit = (e) => {
+    e.preventDefault(); const email = new FormData(e.target).get('email')
+    if (!plm(email)) return setErr('Use your PLM email (@plm.edu.ph).')
+    setErr(''); setSent(email) // TODO: supabase.auth.resetPasswordForEmail
+  }
+  return (
+    <AuthLayout
+      className="auth-card-forgot"
+      title={sent ? 'Check your email' : 'Forgot Password?'}
+      subtitle={sent
+        ? <>We sent a password reset link to<br /><b className="verify-email">{sent}</b></>
+        : 'Enter your PLM email and we will send you a link to reset your password.'}>
+      {sent ? (
+        <>
+          <p className="proto-note">Prototype: no email is actually sent.</p>
+          <Link to="/login" className="btn btn-pri auth-submit auth-submit-link">Back to Log In</Link>
+          <p className="verify-resend">Didn't get it? <button type="button" className="auth-link-strong" onClick={() => setSent('')}>Try again</button></p>
+        </>
+      ) : (
+        <form onSubmit={submit} className="auth-form">
+          {err && <p role="alert" className="status-msg">{err}</p>}
+          <Field name="email" type="email" placeholder="PLM Email" />
+          <button className="btn btn-pri auth-submit">Send Reset Link</button>
+          <p className="verify-resend"><Link className="auth-link-strong" to="/login">← Back to Log In</Link></p>
+        </form>
+      )}
     </AuthLayout>
   )
 }

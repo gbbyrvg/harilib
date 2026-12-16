@@ -7,10 +7,23 @@ export const programs = [
   { code: 'BSA', name: 'BS Accountancy' },
 ]
 export const years = ['1st Year', '2nd Year', '3rd Year', '4th Year']
-export const categories = ['Reviewer', 'Lecture notes', 'Slides', 'Book', 'Past exam']
+export const categories = ['Reviewer', 'Lecture notes', 'Slides', 'Book']
 const r = (u, a, rel, count) => ({ u, a, r: rel, count })
+
+// sample descriptions, shown on the View page
+const descs = {
+  1: 'Covers DFAs, NFAs, regular expressions and subset construction for the midterm. Includes worked examples and a short practice set at the end.',
+  2: 'Slides on singly and doubly linked lists, plus stack operations (push, pop, peek) with diagrams and sample code.',
+  3: 'Week 1 to 6 lecture notes: computer systems, number systems, and basic problem solving.',
+  4: 'Finals coverage: pushdown automata, context-free grammars and Turing machines, with sample exam-style questions.',
+  5: 'Binary trees, BSTs and traversal orders (inorder, preorder, postorder) with step-by-step examples.',
+  6: 'Intro to networking: OSI and TCP/IP models, IP addressing and common protocols.',
+  7: 'Organized notes on the skeletal and muscular systems, with labeled diagrams for quick review.',
+  8: 'Summary of cost concepts, job order and process costing, with formulas and sample computations.',
+}
+
 const d = (id, title, type, program, year, course, by, ratings, extra = {}) => ({
-  id, title, type, program, year, course, by, ay: '2025-2026', ratings, verified: true, category: 'Reviewer', reviews: [], upvotes: 10 + id, snippets: [], ...extra,
+  id, title, type, program, year, course, by, ay: '2025-2026', ratings, verified: true, category: 'Reviewer', reviews: [], upvotes: 10 + id, desc: descs[id] ?? '', snippets: [], ...extra,
 })
 export const docs = [
   d(1, 'Automata - Midterm Reviewer', 'PDF', 'BSCS', '3rd Year', 'Automata', 'Erin Acuña', r(4.7, 4.8, 4.6, 19), { upvotes: 24, snippets: [{ page: 12, text: 'Subset construction converts an NFA into an equivalent DFA.' }, { page: 4, text: 'A DFA has exactly one move per input; an NFA may have several.' }] }),

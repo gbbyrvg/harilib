@@ -285,6 +285,36 @@
   color: rgb(255 255 255 / 0.7);
 }
 
+/* ───────── Description ───────── */
+.glass-effect.viewer-desc {
+  margin-top: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.viewer-desc-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.viewer-desc-cat {
+  padding: 0.1rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.12);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.viewer-desc-text {
+  max-width: 60rem;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.85);
+}
+
 /* ───────── Rate (left) and reviews (right) ───────── */
 .viewer-bottom {
   display: grid;
@@ -383,6 +413,39 @@
 .review-detail {
   display: block;
   color: rgb(255 255 255 / 0.7);
+}
+
+/* reviews: Previous / Next at the bottom */
+.reviews-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.btn.pager-btn {
+  min-height: 2.5rem;
+  padding: 0 1.25rem;
+  border-radius: 9999px;
+}
+
+.btn.pager-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pager-info {
+  font-size: 0.9rem;
+  color: rgb(255 255 255 / 0.8);
+}
+
+/* keeps room for 3 reviews, so Previous / Next never move */
+.reviews-list {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  min-height: 21rem;     /* about 3 review cards; raise it if your cards are taller */
 }
 
 /* ───────── Study Buddy (fills the whole screen) ───────── */

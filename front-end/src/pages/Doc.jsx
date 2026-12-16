@@ -6,15 +6,19 @@ import { Stars, codeOf } from '../components/ui.jsx'
 import { sampleReviews, notes } from '../data/mock.js'
 import '../components/doc.css'
 
+const PER_PAGE = 3   // reviews shown per page
+
 export function DocView() {
   const { id } = useParams(); const { docs, addReview, report, reports } = useApp(); const nav = useNavigate(); const loc = useLocation()
-  const d = docs.find((x) => String(x.id) === id); const [page, setPage] = useState(1); const [zoom, setZoom] = useState(2)
-  const [rv, setRv] = useState({ u: 0, a: 0, r: 0, text: '' }); const [msg, setMsg] = useState('')
+  const d = docs.find((x) => String(x.id) === id); const [page, setPage] = useState(1); const [zoom, setZoom] = useState(() => (window.innerWidth < 700 ? 1 : 2))
+  const [rv, setRv] = useState({ u: 0, a: 0, r: 0, text: '' }); const [msg, setMsg] = useState(''); const [rp, setRp] = useState(1)
   const reportRef = useRef(null); const [flip, setFlip] = useState(false)
   useDismiss(reportRef)   // close the report menu when clicking outside
   if (!d) return <p>File not found. <Link className="auth-link" to="/">Back home</Link></p>
   const more = docs.filter((x) => x.course === d.course && x.id !== d.id)
   const reviews = [...d.reviews, ...(d.id === 1 ? sampleReviews : [])]
+  const pages = Math.max(1, Math.ceil(reviews.length / PER_PAGE)); const cur = Math.min(rp, pages)
+  const shown = reviews.slice((cur - 1) * PER_PAGE, cur * PER_PAGE)
   const from = loc.state?.from || '/'      // the page the user came from (Home, Smart Search, Profile). Home if opened directly
   const goBack = () => nav(from)
   // when the menu opens, check if there's room on the left of the button; if not, open it to the right instead
@@ -63,14 +67,30 @@ export function DocView() {
             </Link>)) : <p className="viewer-empty">No related files yet.</p>}</aside>
       </div>
 
+      {d.desc && (
+        <section className="glass-effect doc-panel viewer-desc">
+          <h2 className="viewer-desc-title">Description <span className="viewer-desc-cat">{d.category}</span></h2>
+          <p className="viewer-desc-text">{d.desc}</p>
+        </section>
+      )}
+
       <section className="viewer-bottom">
         <form onSubmit={rate} className="glass-effect doc-panel rate-form"><h2 className="rate-title">Rate this material</h2>
           <Pick k="u" label="Usefulness" /><Pick k="a" label="Accuracy" /><Pick k="r" label="Relevance" />
           <textarea className="glass-input rate-text" required aria-label="Feedback" placeholder="What helped, or what is wrong?" value={rv.text} onChange={(e) => setRv({ ...rv, text: e.target.value })} />
           <button className="btn btn-pri rate-submit">Post review</button></form>
         <div className="reviews"><h2 className="reviews-title">Reviews ({reviews.length})</h2>
-          {reviews.map((r) => <div key={r.id} className="glass-effect doc-panel review"><b>{r.by}</b> <span className="review-score">★ {((r.u + r.a + r.r) / 3).toFixed(1)}</span>
-            <small className="review-detail">Useful {r.u} · Accurate {r.a} · Relevant {r.r}</small><p>{r.text}</p></div>)}</div>
+          <div className="reviews-list">
+            {shown.map((r) => <div key={r.id} className="glass-effect doc-panel review"><b>{r.by}</b> <span className="review-score">★ {((r.u + r.a + r.r) / 3).toFixed(1)}</span>
+              <small className="review-detail">Useful {r.u} · Accurate {r.a} · Relevant {r.r}</small><p>{r.text}</p></div>)}
+          </div>
+          {pages > 1 && (
+            <div className="reviews-pager">
+              <button type="button" className="btn doc-shine pager-btn" disabled={cur === 1} onClick={() => setRp(cur - 1)}>← Previous</button>
+              <span className="pager-info">Page {cur} of {pages}</span>
+              <button type="button" className="btn doc-shine pager-btn" disabled={cur === pages} onClick={() => setRp(cur + 1)}>Next →</button>
+            </div>
+          )}</div>
       </section>
     </>
   )

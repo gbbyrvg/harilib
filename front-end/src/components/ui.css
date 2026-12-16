@@ -172,28 +172,43 @@
   font-size: 0.8rem;
 }
 
-.row-arrow {
+/* Next / Previous arrows: solid blue, easy to see */
+.glass-btn.row-arrow {
   position: absolute;
   top: 45%;
   z-index: 3;
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
+  width: 3rem;
+  height: 3rem;
+  padding: 0 0 0.2rem;              /* nudges the arrow up so it looks centered */
+  border: 2px solid rgb(255 255 255 / 0.9);
   border-radius: 9999px;
-  font-size: 1.6rem;
-  line-height: 1;
+  background-color: #2a63d6;        /* solid blue instead of see-through */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    inset 1px 1px 1px rgb(255 255 255 / 0.5),
+    0 0 14px rgb(42 99 214 / 0.7),
+    0 6px 16px rgb(0 0 0 / 0.45);
   color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
   cursor: pointer;
   transform: translateY(-50%);
-  transition: opacity 0.2s, background-color 0.2s;
+  transition: background-color 0.2s, transform 0.2s, opacity 0.2s;
 }
 
-.row-arrow-prev { left: -0.75rem; }
-.row-arrow-next { right: -0.75rem; }
+.glass-btn.row-arrow:hover {
+  background-color: #3b7bff;
+  transform: translateY(-50%) scale(1.1);
+}
 
-.row-arrow:disabled {
+.row-arrow-prev { left: -1.25rem; }
+.row-arrow-next { right: -1.25rem; }
+
+.glass-btn.row-arrow:disabled {
   opacity: 0;
   pointer-events: none;
 }

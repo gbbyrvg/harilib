@@ -17,6 +17,21 @@
   text-decoration: underline;
 }
 
+/* Forgot password: centered like Log In */
+.auth-card-forgot {
+  width: 100%;
+  margin-inline: auto;
+  margin-block: auto;
+}
+
+/* "Back to Log In" is a link, so center its text like a button */
+.auth-submit-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
 /* ───────── Password field with show/hide icon ───────── */
 .auth-pw {
   position: relative;
