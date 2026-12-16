@@ -1,0 +1,147 @@
+.upload-page {
+  max-width: 60rem;   /* change this: 36rem = narrower, 56rem = wider */
+  margin-inline: auto;
+}
+
+/* ───────── Otter Digitals banner ───────── */
+.upload-tools {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1.5rem;
+}
+
+.upload-tools-text {
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.upload-tools-btn {
+  padding: 0.6rem 1.5rem;
+  border-radius: 0.75rem;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ───────── Form card ───────── */
+.upload-form {
+  display: grid;
+  gap: 1rem;
+  padding: 2rem;
+  border-radius: 1.5rem;
+}
+
+.upload-drop {
+  display: grid;
+  place-items: center;
+  gap: 0.75rem;
+  padding: 2.25rem 1rem;
+  border: 1.5px dashed rgb(255 255 255 / 0.6);   /* thin dashed white line */
+  border-radius: 1.75rem;                         /* bigger = rounder corners */
+  background: rgb(6 26 85 / 0.5);
+  text-align: center;
+  cursor: pointer;
+}
+
+.upload-drop:focus-within {
+  border-color: rgb(160 200 255 / 0.9);
+  box-shadow: 0 0 0 3px rgb(120 170 255 / 0.25);
+}
+
+.upload-drop-title {
+  font-size: 1.875rem;
+  font-weight: 800;
+}
+
+.upload-drop-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.upload-drop-btn {
+  padding: 0.35rem 1rem;
+  border-radius: 9999px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.upload-drop-sub {
+  color: rgb(255 255 255 / 0.7);
+}
+
+.upload-scan {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgb(16 185 129 / 0.5);
+  border-radius: 0.75rem;
+  background: rgb(6 78 59 / 0.4);
+  font-size: 0.875rem;
+}
+
+.upload-scan-note {
+  color: rgb(255 255 255 / 0.6);
+}
+
+.upload-divider {
+  width: 100%;
+  height: 0;
+  margin: 0.25rem 0;
+  border: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.35);
+}
+
+.upload-section-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+/* inputs and selects */
+.upload-field {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 1rem;
+  font-size: 0.95rem;
+}
+
+.upload-textarea {
+  min-height: 7rem;
+  padding: 0.75rem 1rem;
+  resize: vertical;
+}
+
+.upload-consent {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.upload-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.btn.upload-cancel {
+  min-height: 2.75rem;
+  padding-inline: 2rem;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 0.75rem;
+  background: rgb(226 232 240 / 0.9);
+  color: #0a1a4f;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn.upload-cancel:hover {
+  background: #fff;
+}
+
+.upload-submit {
+  min-height: 2.75rem;
+  padding-inline: 2.25rem;
+  border-radius: 0.75rem;
+}

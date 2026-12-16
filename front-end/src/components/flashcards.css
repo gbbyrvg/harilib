@@ -1,0 +1,301 @@
+/* ───────── Shiny glass button (Back, Stop, answers, Study again, Done) ───────── */
+.btn.fc-shine {
+  border: 1px solid rgb(255 255 255 / 0.2);
+  background-color: rgb(30 30 30 / 0.3);
+  backdrop-filter: blur(4px) saturate(1.5) brightness(1.05);
+  -webkit-backdrop-filter: blur(4px) saturate(1.5) brightness(1.05);
+  box-shadow:
+    inset 1.5px 1.5px 1px rgb(255 255 255 / 0.5),    /* bright edge, top-left */
+    inset -1px -1px 1px rgb(255 255 255 / 0.2),      /* faint edge, bottom-right */
+    inset 0 0 12px rgb(255 255 255 / 0.06),
+    0 8px 20px rgb(0 0 0 / 0.25);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn.fc-shine:hover {
+  background-color: rgb(255 255 255 / 0.15);
+}
+
+/* ───────── Flashcards home ───────── */
+.fc-upload {
+  display: grid;
+  place-items: center;
+  gap: 1.25rem;
+  padding: 3rem 2rem;
+  border: 1.5px dashed rgb(255 255 255 / 0.35);
+  text-align: center;
+}
+
+.fc-upload-title {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* dark blue file box */
+.fc-file {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 1rem;
+  background: rgb(6 26 85 / 0.9);
+  text-align: left;
+  cursor: pointer;
+}
+
+.fc-file-btn {
+  flex-shrink: 0;
+  padding: 0.35rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.fc-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.65);
+}
+
+.fc-file:focus-within {
+  border-color: rgb(160 200 255 / 0.7);
+  box-shadow: 0 0 0 3px rgb(120 170 255 / 0.25);
+}
+
+.fc-generate {
+  min-height: 2.75rem;
+  padding-inline: 2.5rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+
+.fc-generate:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* deck list */
+.fc-decks-title {
+  max-width: 60rem;
+  margin-inline: auto;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  text-align: left; 
+}
+
+.fc-deck-list {
+  display: grid;
+  gap: 1rem;
+  max-width: 60rem;   /* was unlimited; raise or lower to taste */
+  margin-inline: auto;  
+}
+
+.fc-deck {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: 1.5rem;
+}
+
+.fc-deck-name {
+  margin-right: auto;
+  font-size: 1.1rem;
+}
+
+.fc-deck-count {
+  font-size: 0.85rem;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.fc-open {
+  min-height: 2.25rem;
+  padding-inline: 1.5rem;
+  border-radius: 0.5rem;
+}
+
+/* ───────── Deck: study mode ───────── */
+.btn.fc-back {
+  display: inline-flex;
+  align-items: center;       /* vertical center */
+  justify-content: center;   /* horizontal center */
+  min-height: 2.5rem;
+  margin-bottom: 1rem;
+  padding: 0 1.5rem;
+  border-radius: 9999px;
+  line-height: 1;
+}
+
+.fc-progress {
+  height: 0.5rem;
+  margin-block: 0.5rem;
+  border-radius: 0.25rem;
+  background: rgb(255 255 255 / 0.2);
+}
+
+.fc-progress-bar {
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: #ffd34d;
+}
+
+.fc-card {
+  display: grid;
+  place-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding: 3rem;
+  border-radius: 1.5rem;
+  text-align: center;
+}
+
+.fc-question {
+  font-size: 1.875rem;
+  font-weight: 800;
+}
+
+.fc-choices {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.btn.fc-choice {
+  padding: 0.6rem 1rem;
+  border-radius: 0.75rem;
+}
+
+.fc-answer {
+  font-size: 1.25rem;
+}
+
+.fc-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn.fc-stop {
+  margin-top: 0.75rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.75rem;
+}
+
+.fc-done {
+  padding: 2rem;
+  border-radius: 1.5rem;
+  text-align: center;
+}
+
+.fc-done-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.fc-done-btn {
+  margin-top: 0.75rem;
+}
+
+/* ───────── Deck: overview ───────── */
+.fc-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.fc-locked {
+  align-self: center;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.fc-add {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.5rem;
+  border-radius: 1.5rem;
+}
+
+.fc-add-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fc-add-form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.fc-add-label {
+  font-size: 0.875rem;
+}
+
+.fc-add-text {
+  margin-top: 0.25rem;
+}
+
+.fc-add-btn {
+  width: fit-content;
+}
+
+.fc-cards-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.fc-cards {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.fc-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 1.5rem;
+}
+
+.fc-item-text {
+  margin-right: auto;
+}
+
+.fc-item-answer {
+  color: rgb(255 255 255 / 0.8);
+}
+
+/* Delete: solid red glass */
+.btn.fc-delete {
+  min-height: 2rem;
+  padding: 0 1rem;
+  border: 1px solid rgb(255 120 120 / 0.55);
+  border-radius: 0.5rem;
+  background-color: rgb(220 38 38 / 0.92);
+  box-shadow:
+    inset 1px 1px 1px rgb(255 255 255 / 0.4),
+    inset -1px -1px 1px rgb(0 0 0 / 0.15),
+    0 4px 12px rgb(220 38 38 / 0.35);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn.fc-delete:hover {
+  background-color: rgb(239 68 68);
+  box-shadow:
+    inset 1px 1px 1px rgb(255 255 255 / 0.5),
+    0 0 14px rgb(239 68 68 / 0.6);
+}

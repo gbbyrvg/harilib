@@ -1,0 +1,199 @@
+/* ───────── Logo ───────── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.logo-img {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+/* ───────── Stars ───────── */
+.stars {
+  color: #ffd34d;
+}
+
+.stars-empty {
+  opacity: 0.4;
+}
+
+.stars-count {
+  margin-left: 0.25rem;
+  font-size: 0.875rem;
+  color: rgb(255 255 255 / 0.8);
+}
+
+/* ───────── DocCard ───────── */
+.doc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.1rem 1.1rem 1rem;
+  border-radius: 1.75rem;
+}
+
+.doc-card .doc-badge {
+  position: absolute;
+  top: 0.9rem;
+  left: 1rem;
+  z-index: 2;                   /* sits above the thumbnail */
+  padding: 0.1rem 0.75rem;
+  border-radius: 9999px;
+  background: #2a63d6;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.doc-card .doc-thumb {
+  position: static;
+  width: 72%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  margin: 1.25rem auto 0.9rem;  /* top margin leaves room for the badge */
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.doc-card .doc-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 1.75rem 1rem 0;
+}
+
+.doc-card .doc-line {
+  height: 0.375rem;
+  border-radius: 0.25rem;
+  background: #cbd5e1;
+}
+
+.doc-card .doc-title {
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.doc-card .doc-meta {
+  color: rgb(255 255 255 / 0.85);
+}
+
+/* footer pinned to the bottom, same height in every card */
+.doc-card .doc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+.doc-card .doc-author {
+  min-width: 0;                 /* lets the name shrink instead of wrapping */
+  overflow: hidden;
+  text-overflow: ellipsis;      /* long names end with "..." */
+  white-space: nowrap;
+  font-size: 0.7rem;
+  color: rgb(255 255 255 / 0.75);
+}
+
+.doc-card .doc-view {
+  flex-shrink: 0;               /* the button never gets squeezed */
+  min-height: 1.75rem;
+  padding-inline: 1.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* ───────── DocGrid ───────── */
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+
+.empty-state {
+  padding: 1.5rem;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.empty-link {
+  text-decoration: underline;
+}
+
+/* ───────── Select ───────── */
+.select-filter {
+  width: auto;
+}
+
+/* ───────── DocRow (scrolling row with arrows) ───────── */
+.doc-row {
+  position: relative;
+}
+
+/* Fixed-size cards: they never stretch or shrink with the screen */
+.doc-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.doc-track::-webkit-scrollbar { display: none; }
+
+/* no outer drop shadow inside the scrolling row (the row clips it into a dark box) */
+.doc-track > .doc-card {
+  box-shadow:
+    inset 1.5px 1.5px 1px rgb(255 255 255 / 0.55),
+    inset -1px -1px 1px rgb(255 255 255 / 0.15),
+    inset 0 0 20px rgb(255 255 255 / 0.08);
+}
+
+.doc-card {
+  flex: 0 0 210px;   /* don't grow, don't shrink, always 210px wide */
+  width: 210px;
+}
+
+.doc-thumb {
+  width: 125px;
+  height: 135px;
+  margin: 0 auto;
+}
+
+.doc-view {
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+}
+
+.row-arrow {
+  position: absolute;
+  top: 45%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 9999px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #fff;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.row-arrow-prev { left: -0.75rem; }
+.row-arrow-next { right: -0.75rem; }
+
+.row-arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}

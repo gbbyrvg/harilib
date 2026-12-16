@@ -2,6 +2,13 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../lib/store.jsx'
 import { programs, years, categories } from '../data/mock.js'
+import '../components/upload.css'
+
+// 2025-2026 down to 2020-2021
+const academicYears = Array.from({ length: 6 }, (_, i) => `${2025 - i}-${2026 - i}`)
+
+// defined outside Upload so typed values aren't lost when the page re-renders
+const L = ({ t, req, children }) => <label className={`form-label ${req ? 'is-required' : ''}`}><span className="form-label-text">{t}</span>{children}</label>
 
 export default function Upload() {
   const { addDoc, user } = useApp(); const nav = useNavigate(); const [file, setFile] = useState(null)
@@ -11,26 +18,51 @@ export default function Upload() {
     const id = addDoc({ title: f.title, type: ['PDF', 'DOCX', 'PPTX'].includes(ext) ? ext : 'PDF', program: f.program, year: f.year, course: f.course, category: f.category, ay: f.ay, by: user.name, verified: false, desc: f.desc })
     nav(`/doc/${id}`) // TODO: POST /api/documents with the file
   }
-  const L = ({ t, children }) => <label className="grid gap-1 text-sm font-bold">{t}{children}</label>
   return (
-    <form onSubmit={submit} className="glass mx-auto grid max-w-2xl gap-4 bg-[#0a1a4f]/50 p-8">
-      <label className="grid cursor-pointer place-items-center rounded-xl border border-dashed border-white/50 p-8 text-center">
-        <span className="text-3xl font-extrabold">{file ? file.name : 'Upload'}</span>
-        <span className="text-white/70">{file ? <>{(file.size / 1e6).toFixed(1)} MB • <u>Change file</u></> : 'Choose a PDF, DOCX or PPTX'}</span>
-        <input type="file" required accept=".pdf,.docx,.pptx" className="sr-only" onChange={(e) => setFile(e.target.files[0])} /></label>
-      {file && <p role="status" className="rounded-lg border border-emerald-500/50 bg-emerald-900/40 p-2 text-sm">✓ <b>Scan complete:</b> no duplicates of exam leaks detected. <span className="text-white/60">(Prototype: sample message)</span></p>}
-      <div className="grid gap-4 sm:grid-cols-2">
-        <L t="Program"><select name="program" required className="field" defaultValue=""><option value="" disabled>Select</option>{programs.map((p) => <option key={p.code} value={p.name}>{p.name}</option>)}</select></L>
-        <L t="Year level"><select name="year" required className="field" defaultValue=""><option value="" disabled>Select</option>{years.map((y) => <option key={y}>{y}</option>)}</select></L></div>
-      <h2 className="border-t border-white/30 pt-3 text-2xl font-extrabold">About docu</h2>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <L t="Course"><input name="course" required className="field" placeholder="e.g. Automata" /></L>
-        <L t="Category"><select name="category" className="field">{categories.map((c) => <option key={c}>{c}</option>)}</select></L>
-        <L t="Title"><input name="title" required className="field" /></L>
-        <L t="Academic year"><input name="ay" required className="field" placeholder="2025-2026" /></L></div>
-      <L t="Description"><textarea name="desc" rows="3" className="field" /></L>
-      <label className="text-sm"><input type="checkbox" required /> I made this or have permission to share it.</label>
-      <div className="flex justify-end gap-3"><button type="button" className="btn btn-ghost" onClick={() => nav(-1)}>Cancel</button><button className="btn btn-pri px-8">Upload</button></div>
-    </form>
+    <div className="upload-page">
+      {/* Otter Digitals banner */}
+      <div className="glass-effect upload-tools">
+        <p className="upload-tools-text">Need to prepare your file first? Otter Digitals has PDF, image and document tools, including text extraction from scanned notes.</p>
+        <a href="https://otter-digitals.vercel.app/" target="_blank" rel="noopener noreferrer" className="glass-btn upload-tools-btn">Open Otter Digitals ↗</a>
+      </div>
+
+      <form onSubmit={submit} className="glass-effect upload-form">
+        <label className="upload-drop">
+          <span className="upload-drop-title">Upload</span>
+          <span className="upload-drop-row">
+            <span className="glass-btn upload-drop-btn">{file ? 'Change File' : 'Choose File'}</span>
+            <span className="upload-drop-sub">{file ? `${file.name} • ${(file.size / 1e6).toFixed(1)} MB` : 'No file chosen'}</span>
+          </span>
+          <input type="file" required accept=".pdf,.docx,.pptx" className="sr-only" onChange={(e) => setFile(e.target.files[0])} />
+        </label>
+
+        {file && <p role="status" className="upload-scan">✓ <b>Scan complete:</b> no duplicates of exam leaks detected. <span className="upload-scan-note">(Prototype: sample message)</span></p>}
+
+        <hr className="upload-divider" />
+
+        <div className="form-grid">
+          <L t="Program"><select name="program" required className="glass-select upload-field" defaultValue=""><option value="" disabled>Select</option>{programs.map((p) => <option key={p.code} value={p.name}>{p.name}</option>)}</select></L>
+          <L t="Course"><input name="course" required className="glass-input upload-field" placeholder="e.g. Automata" /></L>
+        </div>
+
+        <hr className="upload-divider" />
+        <h2 className="upload-section-title">About docu</h2>
+
+        <L t="Category"><select name="category" required className="glass-select upload-field">{categories.map((c) => <option key={c}>{c}</option>)}</select></L>
+        <L t="Title"><input name="title" required className="glass-input upload-field" placeholder="e.g. Calculus 1 Reviewer" /></L>
+        <div className="form-grid">
+          <L t="Year level"><select name="year" required className="glass-select upload-field" defaultValue=""><option value="" disabled>Select</option>{years.map((y) => <option key={y}>{y}</option>)}</select></L>
+          <L t="Academic year"><select name="ay" required className="glass-select upload-field" defaultValue=""><option value="" disabled>Select</option>{academicYears.map((y) => <option key={y}>{y}</option>)}</select></L>
+        </div>
+        <L t="Description"><textarea name="desc" rows="4" required className="glass-input upload-field upload-textarea" /></L>
+
+        <label className="upload-consent"><input type="checkbox" required /> I confirm this is a student-made reviewer or consented study guide (no leaked exams or unauthorized files).</label>
+
+        <div className="upload-actions">
+          <button type="button" className="btn upload-cancel" onClick={() => nav(-1)}>Cancel</button>
+          <button className="btn btn-pri upload-submit">Upload</button>
+        </div>
+      </form>
+    </div>
   )
 }

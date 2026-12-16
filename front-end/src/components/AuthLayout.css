@@ -1,0 +1,83 @@
+.auth-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.auth-card {
+  max-width: 30rem;
+  margin: 2rem auto 0;
+  padding: 2.5rem 2rem 4rem;   /* extra bottom padding, like the mockup */
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 2rem;
+  background: rgba(30, 30, 30, 0.3);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 24px 50px rgb(0 0 0 / 0.3);
+  text-align: center;
+}
+.auth-card-login     { margin-top: 10rem; }
+.auth-card-signup    { margin-top: 8rem; }
+.auth-card-verify    { margin-top: 10rem; }
+.auth-card-verify-id { margin-top: 6rem; }
+
+/* inputs inside the card */
+.auth-card .field {
+  min-height: 3rem;
+  padding-block: 0.75rem;
+  padding-left: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 1rem;
+  background-color: rgba(30, 30, 30, 0.2);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  font-size: 0.9rem;
+  color: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-card .field::placeholder {
+  color: rgb(255 255 255 / 0.55);
+}
+
+.auth-card .field:focus {
+  border-color: rgb(120 170 255 / 0.7);
+  box-shadow: 0 0 0 3px rgb(80 140 255 / 0.2);
+  outline: none;
+}
+
+/* 6-digit code row: six fixed columns, always one row */
+.auth-card .verify-code {
+  display: grid;
+  grid-template-columns: repeat(6, 3rem);
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.auth-card .verify-digit {
+  width: 3rem;
+  height: 3rem;
+  min-height: 0;
+  padding: 0;
+  text-align: center;
+  font-size: 1.25rem;
+}
+
+.auth-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+}
+
+.auth-subtitle {
+  margin-top: 0.5rem;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.auth-body {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  text-align: left;
+}
