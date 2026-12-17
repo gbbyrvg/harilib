@@ -36,7 +36,7 @@ export default function Upload() {
           <input type="file" required accept=".pdf,.docx,.pptx" className="sr-only" onChange={(e) => setFile(e.target.files[0])} />
         </label>
 
-        {file && <p role="status" className="upload-scan">✓ <b>Scan complete:</b> no duplicates of exam leaks detected. <span className="upload-scan-note">(Prototype: sample message)</span></p>}
+        {file && <p role="status" className="upload-scan">✓ <b>Scan complete:</b> no duplicates or exam leaks detected. <span className="upload-scan-note">(Prototype: sample message)</span></p>}
 
         <hr className="upload-divider" />
 
